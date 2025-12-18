@@ -743,7 +743,10 @@ class Request
      */
     public function get(string $key, mixed $default = null): mixed
     {
-        trigger_deprecation('symfony/http-foundation', '7.4', 'Request::get() is deprecated, use properties ->attributes, query or request directly instead.');
+        // We assume this is related to New Relic: https://github.com/newrelic/newrelic-php-agent/issues/1148
+        if ($key !== '_route' && $key !== '_controller') {
+            trigger_deprecation('symfony/http-foundation', '7.4', 'Request::get() is deprecated, use properties ->attributes, query or request directly instead.');
+        }
 
         if ($this !== $result = $this->attributes->get($key, $this)) {
             return $result;
